@@ -2415,7 +2415,7 @@ html.intro :is(.nudge, .ride, .junction, .route) { visibility: hidden; }
 /* ---------------- after hours: side projects (afterhours.js) ----------------
    Wide screens: a numbered list on the left, the picked project's real screen on the right (every panel
    shares one grid cell; only the picked one shows). Phones: one plain card per project. */
-.ah-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 4.5vw, 72px); align-items: start; }
+.ah-list { --ah-gap: clamp(28px, 4.5vw, 72px); list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--ah-gap); align-items: start; }
 .ah-item { display: contents; }
 .ah-row { all: unset; box-sizing: border-box; grid-column: 1; grid-row: var(--i); position: relative; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px; width: 100%; padding: 20px 4px 20px 0; border-top: 1.5px solid color-mix(in srgb, var(--text) 16%, transparent); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ah-item:last-child .ah-row { border-bottom: 1.5px solid color-mix(in srgb, var(--text) 16%, transparent); }
@@ -2433,7 +2433,7 @@ html.intro :is(.nudge, .ride, .junction, .route) { visibility: hidden; }
 @media (hover: hover) and (pointer: fine) { .ah-row:hover .ah-t b { opacity: 1; } }
 .ah-row:focus-visible { outline: 3px solid var(--rose-ink); outline-offset: 4px; border-radius: 6px; }
 
-.ah-panel { grid-column: 2; grid-row: 1 / span 5; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
+.ah-panel { position: absolute; top: 0; left: calc((100% - var(--ah-gap)) * 5 / 12 + var(--ah-gap)); width: calc((100% - var(--ah-gap)) * 7 / 12); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
 .ah-item.on .ah-panel { opacity: 1; visibility: visible; transition: opacity .45s ease; }
 .ah-frame { margin: 0; border: 2.5px solid var(--ink); border-radius: 16px; overflow: hidden; background: #fffaf0; box-shadow: 7px 8px 0 var(--ink); }
 [data-mode='night'] .ah-frame { box-shadow: 7px 8px 0 rgba(0, 0, 0, .45); }
@@ -2465,7 +2465,7 @@ html.intro :is(.nudge, .ride, .junction, .route) { visibility: hidden; }
   .ah-row::before { transform: scaleX(1); }
   .ah-n { color: var(--rose-ink); }
   .ah-t b, .ah-t span { opacity: 1 !important; translate: none !important; }
-  .ah-panel, .ah-item .ah-panel { opacity: 1; visibility: visible; transition: none; }
+  .ah-panel, .ah-item .ah-panel { position: static; width: auto; opacity: 1; visibility: visible; transition: none; }
   .ah-media { scale: 1 !important; }
   .ah-info > * { translate: none !important; opacity: 1 !important; }
   .ah-frame { box-shadow: 5px 6px 0 var(--ink); }
